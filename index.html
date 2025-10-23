@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+    <style>
+        /* CSS for the navbar */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ece4e4;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background-color: transparent;
+            transition: background-color 0.3s ease;
+        }
+
+        nav.scrolled {
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav ul li {
+            margin: 0 10px;
+        }
+
+        nav ul li a {
+            color: #e92f2f;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a.active,
+        nav ul li a:hover {
+            color: rgb(0, 26, 255);
+            text-shadow: 0 0 10px rgb(27, 141, 211);
+            text-decoration: none;
+        }
+
+        .download-button {
+            display: inline-block;
+            padding: 10px 20px;
+            color: #d42727;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: transparent;
+            border: 2px solid #fff;
+            border-radius: 5px;
+            box-shadow: 0 0 10px #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .download-button:hover {
+            color: #1a1a1a;
+            background-color: #fff;
+            box-shadow: none;
+            border-color: #1a1a1a;
+            text-decoration: none;
+        }
+
+        .download-button:after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+
+        .download-button:hover:after {
+            width: 200px;
+            height: 200px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#internship">Internship</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="download-button" href="My Resume.pdf" download>Download Resume</a></li>
+        </ul>
+    </nav>
+    <script>
+        // JavaScript for the navbar
+        window.addEventListener('scroll', function() {
+            var navbar = document.querySelector('#navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 0);
+        });
+    </script>
+</body>
+</html>
+
+<section id="home">
+    <div class="hero">
+        <div class="gradient"></div>
+        <div class="content">
+            <h1>Hi, I’m <span class="name">G. Harshavardhan</span> 👋</h1>
+            <h2 class="subtitle">Electronics & Communication Engineer | Embedded Systems Enthusiast</h2>
+            <p class="tagline">Turning innovation into reality through circuits and code.</p>
+            <div class="buttons">
+                <a href="#about" class="button">About Me</a>
+                <a href="#projects" class="button">View Projects</a>
+            </div>
+            <div class="scroll-down">
+                <a href="#about" class="scroll-icon">
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    #home {
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .hero {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    .gradient {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, #010A17, #002B48);
+        z-index: -1;
+    }
+
+    .content {
+        text-align: center;
+        color: #fff;
+    }
+
+    h1 {
+        font-size: 4rem;
+        line-height: 1;
+        font-weight: 700;
+        margin: 0;
+        animation: typing 3s steps(20) forwards;
+    }
+
+    @keyframes typing {
+        from {
+            width: 0;
+        }
+
+        to {
+            width: 100%;
+        }
+    }
+
+    .subtitle {
+        font-size: 1.5rem;
+        font-weight: 300;
+        opacity: 0;
+        animation: fadeIn 1s forwards;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    .tagline {
+        font-size: 1.2rem;
+        font-weight: 300;
+        margin: 1rem 0;
+        opacity: 0;
+        animation: fadeIn 1s 0.5s forwards;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .button {
+        display: inline-block;
+        padding: 1rem 2rem;
+        background-color: #fff;
+        color: #002B48;
+        text-decoration: none;
+        border-radius: 5px;
+        transition: background-color 0.3s ease;
+    }
+
+    .button:hover {
+        background-color: #002B48;
+        color: #fff;
+    }
+
+    .scroll-down {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        opacity: 0;
+        animation: fadeIn 0.5s 1s forwards;
+    }
+
+    .scroll-icon {
+        display: inline-block;
+        text-align: center;
+        text-decoration: none;
+        color: #fff;
+        font-size: 2rem;
+    }
+
+    .scroll-icon:hover {
+        text-shadow: 0 0 10px #fff;
+    }
+</style>
+
+<section id="about">
+    <div class="about">
+        <div class="about-left">
+            <div class="profile">
+                <img src="Profile picture.png" alt="Profile Picture" class="profile-pic">
+            </div>
+        </div>
+        <div class="about-right">
+            <div class="about-text">
+                <h2 class="about-heading">About Me</h2>
+                <p class="about-content" style="opacity: 0;">
+                    Hello! I’m <span class="name">G. Harshavardhan</span>, an Electronics and Communication Engineering student from 
+                    <span class="college">CMS College of Engineering and Technology, Coimbatore</span> .<br><br>
+                    I’m passionate about Embedded Systems, IoT, and PCB Design, where I love building smart systems that combine hardware and intelligence.<br><br>
+                    With experience in microcontroller programming, sensor integration, and IoT system design, I aim to create technology that solves real-world problems.
+                </p>
+            </div>
+            <div class="download-button" style="opacity: 0;">
+                <a href="My Resume.pdf" download>Download Resume</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .about {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 2rem;
+        background-image: url("circuit.png");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+    }
+
+    .about-left {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .profile {
+        position: relative;
+        width: 15rem;
+        height: 15rem;
+        overflow: hidden;
+        border-radius: 50%;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        animation: float 5s ease-in-out infinite;
+    }
+
+    .profile-pic {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: auto;
+        border-radius: 50%;
+        filter: grayscale(100%);
+        opacity: 0.8;
+        animation: reveal 1s ease-in-out forwards;
+    }
+
+    @keyframes reveal {
+        from {
+            filter: grayscale(100%);
+            opacity: 0.8;
+        }
+
+        to {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+    }
+
+    @keyframes float {
+        0% {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        50% {
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.5);
+        }
+
+        100% {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+    }
+
+    .about-right {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 2rem;
+    }
+
+    .about-heading {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 1rem;
+        opacity: 0;
+        animation: fadeIn 1s 0.5s forwards;
+    }
+
+    .about-content {
+        font-size: 1.2rem;
+        line-height: 1.5;
+        opacity: 0;
+        animation: fadeIn 1s 1s forwards;
+    }
+
+    .download-button {
+        animation: fadeIn 1s 2s forwards;
+    }
+</style>
+
+<section id="education">
+    <h2 class="section-title">Education</h2>
+    <div class="timeline">
+        <div class="timeline-entry">
+            <h3 class="timeline-title">BE – Electronics & Communication Engineering</h3>
+            <p class="timeline-content">CMS College of Engineering and Technology (2022–2026) - CGPA: 8.49 </p>
+        </div>
+        <div class="timeline-entry">
+            <h3 class="timeline-title">HSC</h3>
+            <p class="timeline-content">PRG Velappa Naidu Matric Higher Secondary School, Palani – 78%</p>
+        </div>
+        <div class="timeline-entry">
+            <h3 class="timeline-title">SSLC</h3>
+            <p class="timeline-content">PRG Velappa Naidu Matric Higher Secondary School, Palani – 69%</p>
+        </div>
+    </div>
+    <style>
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+            list-style-type: none;
+        }
+
+        .timeline-entry {
+            animation: slideInLeft 1s forwards;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            animation: fadeIn 1s 0.5s forwards;
+        }
+
+        .timeline-content {
+            font-size: 1rem;
+            opacity: 0;
+            animation: fadeIn 1s 1s forwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+            }
+
+            to {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</section>
+
+<section id="projects">
+    <h2>Projects</h2>
+    <div class="card-container">
+        <div class="card">
+            <div class="card-content">
+                <h3 class="card-title">Environmental Monitoring System</h3>
+                <p class="card-description">IoT system tracking temperature, humidity, and air quality.</p>
+                <div class="card-icons">
+                    <a href="https://github.com/Harshavardhan-G/IoT-System-for-Environmental-Monitoring"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fas fa-link"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-content">
+                <h3 class="card-title">AI for Environmental Monitoring System</h3>
+                <p class="card-description">Combines IoT sensors with AI for environment prediction.</p>
+                <div class="card-icons">
+                    <a href="https://github.com/Harshavardhan-G/AI-based-Environmental-Monitoring-System"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fas fa-link"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            width: 300px;
+            height: 200px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            font-size: 1rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .card-icons {
+            display: flex;
+            justify-content: center;
+        }
+
+        .card-icons a {
+            margin: 0 10px;
+            color: #333;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .card-icons a:hover {
+            color: #ff0;
+        }
+    </style>
+</section>
+
+<section id="internship">
+    <h2>Internship</h2>
+    <div class="timeline">
+        <div class="timeline-entry">
+            <i class="fas fa-arrow-alt-circle-up fa-rotate-90"></i>
+            <h3 class="timeline-title">IoT Intern - New Technology Institute (July–August 2025)</h3>
+            <p class="timeline-content">
+                <span class="icon-container"><i class="fab fa-microchip"></i></span>
+                <span class="icon-container"><i class="fab fa-arduino"></i></span>
+                <span class="icon-container"><i class="fas fa-wifi"></i></span>
+                Worked on microcontroller programming, IoT communication (ESP32), sensor integration, and system optimization.
+            </p>
+        </div>
+    </div>
+    <style>
+        .icon-container {
+            display: inline-block;
+            margin-right: 5px;
+        }
+    </style>
+</section>
+
+<section id="certifications">
+    <h2>Certifications & Achievements</h2>
+    <div class="badge-container">
+        <div class="badge">
+            <img src="Embedded System.png" alt="Embedded Systems & IoT Certification">
+            <div class="badge-content">
+                <h3>Embedded Systems & IoT Certification</h3>
+                <p>Aug 2025</p>
+            </div>
+        </div>
+        <div class="badge">
+            <img src="Moble and Laptop Service.png" alt="Mobile & Laptop Servicing">
+            <div class="badge-content">
+                <h3>Mobile & Laptop Servicing</h3>
+                <p>July 2023</p>    
+            </div>
+        </div>
+        <div class="badge">
+            <img src="NSS.png" alt="NSS Head">
+            <div class="badge-content">
+                <h3>NSS Head (2022–2026)</h3>
+            </div>
+        </div>
+        <div class="badge">
+            <img src="Event Coordinator.png" alt="Event Coordinator – VISTA’25">
+            <div class="badge-content">
+                <h3>Event Coordinator – VISTA’25</h3>
+                <p>2025</p>
+            </div>
+        </div>
+        <div class="badge">
+            <img src="Hackton.png" alt="Hackathon – Raspberry Pi Attendance System">
+            <div class="badge-content">
+                <h3>Hackathon – Raspberry Pi Attendance System</h3>
+                <p>Won III Prize</p>
+            </div>
+        </div>
+    </div>
+    <style>
+        .badge-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            grid-gap: 20px;
+            justify-items: center;
+        }
+
+        .badge {
+            width: 200px;
+            height: 200px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .badge:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .badge-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            opacity: 0;
+            animation: fadeIn 0.5s 1s forwards;
+        }
+
+        .badge-content h3 {
+            margin: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</section>
+
+<section id="contact" class="section">
+    <h2 class="section-title">Contact</h2>
+    <div class="contact-content">
+        <div class="contact-text">
+            <h3>📍 Palani, Tamil Nadu</h3>
+            <h3>📧 harshavardhangovindaraj123@gmail.com</h3>
+            <h3>📞 +91 8825604928</h3>
+        </div>
+        <div class="contact-form">
+            <form action="">
+                <div class="form-group">
+                    <input type="text" placeholder="Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Message" required></textarea>
+                </div>
+                <button type="submit">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+        </div>
+    </div>
+    <style>
+        .contact-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        .contact-text {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            animation: fadeIn 1s 1s forwards;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(0, 0, 0, 0.1);
+            color: #dd0c0c
+            transition: background-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group textarea {
+            height: 100px;
+        }
+
+        .form-group button {
+            background-color: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-group button:hover {
+            background-color: rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group button i {
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.2);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <p>&copy; 2025 Harshavardhan. All rights reserved.</p>
+        <a href="#home" class="back-to-top">Back to Top <i class="fa-solid fa-arrow-up"></i></a>
+    </div>
+    <style>
+        footer {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-to-top {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .back-to-top:hover {
+            opacity: 1;
+        }
+
+        .back-to-top i {
+            animation: pulse 1.5s infinite alternate;
+        }
+    </style>
+</footer>
